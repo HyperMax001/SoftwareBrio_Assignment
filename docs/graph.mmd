@@ -1,0 +1,31 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	discover_pages(discover_pages)
+	fetch_pages(fetch_pages)
+	follow_links(follow_links)
+	build_layers(build_layers)
+	extract_layer(extract_layer)
+	linkedin_search(linkedin_search)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> discover_pages;
+	build_layers -.-> extract_layer;
+	build_layers -.-> finalize;
+	discover_pages --> fetch_pages;
+	extract_layer -.-> finalize;
+	extract_layer -.-> linkedin_search;
+	fetch_pages -.-> build_layers;
+	fetch_pages -.-> finalize;
+	fetch_pages -.-> follow_links;
+	follow_links --> build_layers;
+	linkedin_search --> finalize;
+	finalize --> __end__;
+	extract_layer -.-> extract_layer;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

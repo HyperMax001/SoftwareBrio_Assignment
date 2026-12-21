@@ -1,0 +1,20 @@
+# core
+langgraph>=1.3,<2
+pydantic>=2.10,<3
+python-dotenv>=1.0
+# browsing + parsing
+playwright>=1.50
+selectolax>=1.0
+trafilatura>=2.0
+markdownify>=1.0
+tiktoken>=0.9
+httpx>=0.28
+# LLM (instructor picks the SDK from LLM_MODEL's provider prefix)
+instructor>=1.18
+groq>=1.0
+openai>=1.60
+# search
+tavily-python>=0.7
+# dev
+pytest>=8
+pytest-asyncio>=1.0

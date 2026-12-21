@@ -1,0 +1,533 @@
+[
+  {
+    "domain": "postman.com",
+    "status": "success",
+    "data": {
+      "overview": "Postman is a collaboration platform for API development that simplifies each step of the API lifecycle. It enables teams to build, test, and manage APIs faster while streamlining collaboration.",
+      "icp": "Teams building and shipping APIs",
+      "contact_emails": [
+        "info@postman.com",
+        "info-jp@postman.com"
+      ],
+      "team": [
+        {
+          "name": "Abhinav Asthana",
+          "role": "Founder",
+          "linkedin_url": "https://www.linkedin.com/in/abhinavasthana"
+        },
+        {
+          "name": "Ankit Sobti",
+          "role": "Founder",
+          "linkedin_url": "https://www.linkedin.com/in/ankit-sobti"
+        },
+        {
+          "name": "Abhijit Kane",
+          "role": "Founder",
+          "linkedin_url": "https://www.linkedin.com/in/abhijitkane"
+        }
+      ],
+      "llm_confidence": 0.95
+    },
+    "confidence": 0.83,
+    "provenance": [
+      {
+        "field": "contact_emails",
+        "layer": 0,
+        "via": "regex",
+        "detail": null
+      },
+      {
+        "field": "overview",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "icp",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "team[0]",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "team[1]",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "team[2]",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "team[0].linkedin_url",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "\"Abhinav Asthana\" postman LinkedIn"
+      },
+      {
+        "field": "team[1].linkedin_url",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "\"Ankit Sobti\" postman LinkedIn"
+      },
+      {
+        "field": "team[2].linkedin_url",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "\"Abhijit Kane\" postman LinkedIn"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://postman.com",
+        "kind": "home",
+        "source": "home",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://www.postman.com/company/about-postman",
+        "kind": "about",
+        "source": "sitemap",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://www.postman.com/company/contact-us",
+        "kind": "contact",
+        "source": "sitemap",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://www.postman.com/pricing",
+        "kind": "pricing",
+        "source": "sitemap",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      }
+    ],
+    "sitemap": {
+      "files": [
+        "https://www.postman.com/sitemap.xml",
+        "https://www.postman.com/_mk-www-next/sitemap.xml"
+      ],
+      "urls": 544
+    },
+    "layers_used": [
+      0,
+      1
+    ],
+    "usage": [
+      {
+        "step": "extract_L1",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 1064,
+        "completion_tokens": 459,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.000677
+      },
+      {
+        "step": "linkedin_search",
+        "model": "tavily",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "search_calls": 3,
+        "search_credits": 3,
+        "cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)"
+      },
+      {
+        "step": "linkedin_interpret",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 3901,
+        "completion_tokens": 465,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.001617
+      }
+    ],
+    "prompt_tokens": 4965,
+    "completion_tokens": 924,
+    "search_credits": 3,
+    "total_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
+    "token_savings": {
+      "raw_html_tokens": 659385,
+      "sent_tokens": 1270,
+      "reduction_pct": 99.8
+    },
+    "errors": []
+  },
+  {
+    "domain": "supabase.com",
+    "status": "success",
+    "data": {
+      "overview": "Supabase provides a suite of tools—including a Postgres database, authentication, instant APIs, realtime, functions, storage, and vector embeddings—to help developers build production-grade applications. It offers developer-friendly pricing and open-source community support for projects of any size.",
+      "icp": "Developers building production-grade applications",
+      "contact_emails": [
+        "legal@supabase.com",
+        "privacy@supabase.com",
+        "abuse@supabase.com",
+        "security@supabase.com",
+        "help-events@supabase.com"
+      ],
+      "team": [
+        {
+          "name": "Tracy Lane",
+          "role": "General Counsel",
+          "linkedin_url": "https://www.linkedin.com/in/tracy-lane-5baa7023"
+        },
+        {
+          "name": "Paul Copplestone",
+          "role": "CEO & Co-Founder",
+          "linkedin_url": "https://www.linkedin.com/in/paulcopplestone"
+        },
+        {
+          "name": "Ant Wilson",
+          "role": "Co-Founder & CTO",
+          "linkedin_url": null
+        },
+        {
+          "name": "Scott Buxton",
+          "role": "Chief Financial Officer",
+          "linkedin_url": null
+        },
+        {
+          "name": "Bil Harmer",
+          "role": "Chief Information Security Officer",
+          "linkedin_url": null
+        },
+        {
+          "name": "Aaron Cort",
+          "role": "Interim Chief Marketing Officer",
+          "linkedin_url": null
+        }
+      ],
+      "llm_confidence": 0.9
+    },
+    "confidence": 0.83,
+    "provenance": [
+      {
+        "field": "contact_emails",
+        "layer": 0,
+        "via": "regex",
+        "detail": null
+      },
+      {
+        "field": "overview",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "icp",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "team[0]",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "team[1]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "supabase founder CEO"
+      },
+      {
+        "field": "team[1].linkedin_url",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "supabase founder CEO"
+      },
+      {
+        "field": "team[0].linkedin_url",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "\"Tracy Lane\" supabase LinkedIn"
+      },
+      {
+        "field": "team[2]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "supabase founder CEO"
+      },
+      {
+        "field": "team[3]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "supabase founder CEO"
+      },
+      {
+        "field": "team[4]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "supabase founder CEO"
+      },
+      {
+        "field": "team[5]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "supabase founder CEO"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://supabase.com",
+        "kind": "home",
+        "source": "home",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://supabase.com/company",
+        "kind": "about",
+        "source": "sitemap",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://supabase.com/contact-us",
+        "kind": "contact",
+        "source": "sitemap",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://supabase.com/pricing",
+        "kind": "pricing",
+        "source": "sitemap",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      }
+    ],
+    "sitemap": {
+      "files": [
+        "https://supabase.com/sitemap.xml",
+        "https://supabase.com/sitemap_www.xml"
+      ],
+      "urls": 899
+    },
+    "layers_used": [
+      0,
+      1
+    ],
+    "usage": [
+      {
+        "step": "extract_L1",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 760,
+        "completion_tokens": 556,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.000646
+      },
+      {
+        "step": "linkedin_search",
+        "model": "tavily",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "search_calls": 2,
+        "search_credits": 2,
+        "cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)"
+      },
+      {
+        "step": "linkedin_interpret",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 2541,
+        "completion_tokens": 816,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.001418
+      }
+    ],
+    "prompt_tokens": 3301,
+    "completion_tokens": 1372,
+    "search_credits": 2,
+    "total_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
+    "token_savings": {
+      "raw_html_tokens": 424342,
+      "sent_tokens": 967,
+      "reduction_pct": 99.8
+    },
+    "errors": []
+  },
+  {
+    "domain": "vapi.ai",
+    "status": "partial",
+    "data": {
+      "overview": "Build, test, and deploy advanced voice AI agents in minutes with Vapi. The platform for developers creating conversational voice AI.",
+      "icp": "Enterprises building conversational voice AI agents",
+      "contact_emails": [],
+      "team": [
+        {
+          "name": "Jordan Dearsley",
+          "role": "Founder & CEO",
+          "linkedin_url": "https://www.linkedin.com/in/jordandearsley"
+        },
+        {
+          "name": "Nikhil Gupta",
+          "role": "Founder & CTO",
+          "linkedin_url": null
+        },
+        {
+          "name": "Tuong Tran",
+          "role": "Chief of Staff",
+          "linkedin_url": null
+        }
+      ],
+      "llm_confidence": 0.95
+    },
+    "confidence": 0.6,
+    "provenance": [
+      {
+        "field": "overview",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "icp",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "team[0]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "vapi founder CEO"
+      },
+      {
+        "field": "team[0].linkedin_url",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "vapi founder CEO"
+      },
+      {
+        "field": "team[1]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "vapi founder CEO"
+      },
+      {
+        "field": "team[2]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "vapi founder CEO"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://vapi.ai",
+        "kind": "home",
+        "source": "home",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://vapi.ai/sales",
+        "kind": "contact",
+        "source": "homepage",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://vapi.ai/pricing",
+        "kind": "pricing",
+        "source": "sitemap",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      }
+    ],
+    "sitemap": {
+      "files": [
+        "https://vapi.ai/sitemap.xml"
+      ],
+      "urls": 577
+    },
+    "layers_used": [
+      0,
+      1
+    ],
+    "usage": [
+      {
+        "step": "extract_L1",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 760,
+        "completion_tokens": 364,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.000509
+      },
+      {
+        "step": "extract_L2",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 1543,
+        "completion_tokens": 196,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.000648
+      },
+      {
+        "step": "extract_L3",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 1922,
+        "completion_tokens": 185,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.000766
+      },
+      {
+        "step": "linkedin_search",
+        "model": "tavily",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "search_calls": 1,
+        "search_credits": 1,
+        "cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)"
+      },
+      {
+        "step": "linkedin_interpret",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 1530,
+        "completion_tokens": 697,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.001
+      }
+    ],
+    "prompt_tokens": 5755,
+    "completion_tokens": 1442,
+    "search_credits": 1,
+    "total_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
+    "token_savings": {
+      "raw_html_tokens": 357614,
+      "sent_tokens": 4901,
+      "reduction_pct": 98.6
+    },
+    "errors": []
+  }
+]
