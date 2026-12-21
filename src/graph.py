@@ -199,8 +199,9 @@ async def finalize(state: GraphState, runtime: Runtime[RunContext]) -> dict:
     """Compute confidence = completeness * mean(layer multipliers used) - penalties;
     status success/partial/failed; build DomainResult."""
     result = build_result(state, confidence=compute_confidence(state))
-    log.info("[%s] %s confidence=%.2f tokens=%d+%d cost=%s", result.domain, result.status, result.confidence,
-             result.prompt_tokens, result.completion_tokens, format_cost(result.total_cost_usd))
+    log.info("[%s] %s confidence=%.2f tokens=%d+%d llm_cost=%s search_cost=%s", result.domain, result.status,
+             result.confidence, result.prompt_tokens, result.completion_tokens,
+             format_cost(result.llm_cost_usd), format_cost(result.search_cost_usd))
     return {"result": result}
 
 
@@ -298,6 +299,8 @@ def build_result(state: GraphState, confidence: float, extra_errors: Optional[li
         prompt_tokens=sum(u.prompt_tokens for u in usage),
         completion_tokens=sum(u.completion_tokens for u in usage),
         search_credits=sum(u.search_credits for u in usage),
+        llm_cost_usd=total_cost(u.cost_usd for u in usage if u.search_calls == 0),
+        search_cost_usd=total_cost(u.cost_usd for u in usage if u.search_calls > 0),
         total_cost_usd=total_cost(u.cost_usd for u in usage),
         token_savings=state.get("savings") or TokenSavings(),
         errors=errors,

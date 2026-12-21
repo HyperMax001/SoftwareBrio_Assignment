@@ -247,3 +247,16 @@ def test_router_sends_team_without_leader_to_search():
     ceo = TeamMember(name="Paul C", role="CEO", linkedin_url="https://x/in/p")
     assert after_extract({**base, "intel": CompanyIntel(team=[lawyer])}) == "linkedin_search"
     assert after_extract({**base, "intel": CompanyIntel(team=[lawyer, ceo])}) == "finalize"
+
+
+def test_llm_cost_shown_even_when_search_price_missing(monkeypatch):
+    from src.graph import build_result
+    monkeypatch.setenv("LLM_PRICE_IN", "1")
+    monkeypatch.setenv("LLM_PRICE_OUT", "1")
+    monkeypatch.delenv("TAVILY_USD_PER_CREDIT", raising=False)
+    usage = [UsageRecord(step="extract_L1", prompt_tokens=500_000, completion_tokens=500_000,
+                         cost_usd=llm_cost(500_000, 500_000)),
+             UsageRecord(step="linkedin_search", search_calls=1, search_credits=1, cost_usd=search_cost(1)[1])]
+    r = build_result({"domain": "acme.dev", "usage": usage}, 0.5)
+    assert r.llm_cost_usd == 1.0
+    assert r.search_cost_usd == r.total_cost_usd == f"{COST_NOT_SET} (TAVILY_USD_PER_CREDIT)"

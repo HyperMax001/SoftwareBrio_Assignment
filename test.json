@@ -1,0 +1,163 @@
+[
+  {
+    "domain": "linkedin.com",
+    "status": "partial",
+    "data": {
+      "overview": "LinkedIn is a professional networking platform with over 1 billion members. It enables users to manage their professional identity, build and engage with their network, and access knowledge, insights, and opportunities.",
+      "icp": "Professionals building and managing their professional network and career opportunities",
+      "contact_emails": [],
+      "team": [
+        {
+          "name": "Ryan Roslansky",
+          "role": "CEO",
+          "linkedin_url": null
+        },
+        {
+          "name": "Jeff Weiner",
+          "role": "Executive Chairman",
+          "linkedin_url": null
+        }
+      ],
+      "llm_confidence": 0.945
+    },
+    "confidence": 0.57,
+    "provenance": [
+      {
+        "field": "overview",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "icp",
+        "layer": 1,
+        "via": "llm",
+        "detail": null
+      },
+      {
+        "field": "team[0]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "linkedin founder CEO"
+      },
+      {
+        "field": "team[1]",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "linkedin founder CEO"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://linkedin.com",
+        "kind": "home",
+        "source": "home",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      },
+      {
+        "url": "https://www.linkedin.com/directory/people",
+        "kind": "team",
+        "source": "homepage",
+        "status": "error",
+        "http_status": null,
+        "attempts": 4,
+        "error": "Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+      },
+      {
+        "url": "https://www.linkedin.com/about",
+        "kind": "about",
+        "source": "guess",
+        "status": "not_found",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.linkedin.com/contact",
+        "kind": "contact",
+        "source": "guess",
+        "status": "not_found",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.linkedin.com/top-content/leadership",
+        "kind": "team",
+        "source": "homepage",
+        "status": "ok",
+        "http_status": 200,
+        "attempts": 1
+      }
+    ],
+    "sitemap": {
+      "files": [
+        "https://linkedin.com/sitemap.xml"
+      ],
+      "urls": 0
+    },
+    "layers_used": [
+      0,
+      1
+    ],
+    "usage": [
+      {
+        "step": "extract_L1",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 1294,
+        "completion_tokens": 426,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.000729
+      },
+      {
+        "step": "extract_L2",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 2306,
+        "completion_tokens": 215,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.000914
+      },
+      {
+        "step": "extract_L3",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 4995,
+        "completion_tokens": 288,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.001853
+      },
+      {
+        "step": "linkedin_search",
+        "model": "tavily",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "search_calls": 1,
+        "search_credits": 1,
+        "cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)"
+      },
+      {
+        "step": "linkedin_interpret",
+        "model": "groq/openai/gpt-oss-120b",
+        "prompt_tokens": 1885,
+        "completion_tokens": 383,
+        "search_calls": 0,
+        "search_credits": 0,
+        "cost_usd": 0.000894
+      }
+    ],
+    "prompt_tokens": 10480,
+    "completion_tokens": 1312,
+    "search_credits": 1,
+    "total_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
+    "token_savings": {
+      "raw_html_tokens": 121667,
+      "sent_tokens": 9270,
+      "reduction_pct": 92.4
+    },
+    "errors": []
+  }
+]

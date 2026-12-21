@@ -88,7 +88,7 @@ def summary_table(results: list[DomainResult]) -> str:
     """Per-domain status, confidence, layers, token reduction, LLM tokens, search credits and cost."""
     w = max([28] + [len(r.domain) + 2 for r in results])
     head = (f"{'domain':<{w}}{'status':<9}{'conf':>5}  {'layers':<9}{'pages ok':>9}  {'tokens raw -> sent':<26}"
-            f"{'LLM in':>8}{'LLM out':>8}{'credits':>8}{'cost $':>10}")
+            f"{'LLM in':>8}{'LLM out':>8}{'credits':>8}{'LLM $':>10}{'search $':>10}{'total $':>10}")
     lines = [head, "-" * len(head)]
     for r in results:
         ok = sum(p["status"] in ("ok", "low_content") for p in r.pages)
@@ -97,14 +97,18 @@ def summary_table(results: list[DomainResult]) -> str:
         savings = f"{s.raw_html_tokens:,} -> {s.sent_tokens:,} ({-s.reduction_pct:+.1f}%)" if s.raw_html_tokens else "-"
         lines.append(f"{r.domain:<{w}}{r.status:<9}{r.confidence:>5.2f}  {layers:<9}{ok:>4}/{len(r.pages):<4}  "
                      f"{savings:<26}{r.prompt_tokens:>8}{r.completion_tokens:>8}{r.search_credits:>8}"
+                     f"{format_cost(r.llm_cost_usd):>10}{format_cost(r.search_cost_usd):>10}"
                      f"{format_cost(r.total_cost_usd):>10}")
     lines.append("-" * len(head))
-    run_cost = total_cost(r.total_cost_usd for r in results)
+    run_llm = total_cost(r.llm_cost_usd for r in results)
+    run_search = total_cost(r.search_cost_usd for r in results)
+    run_cost = total_cost([run_llm, run_search])
     lines.append(f"{'TOTAL':<{w}}{'':<9}{'':>5}  {'':<9}{'':>9}  {'':<26}"
                  f"{sum(r.prompt_tokens for r in results):>8}{sum(r.completion_tokens for r in results):>8}"
-                 f"{sum(r.search_credits for r in results):>8}{format_cost(run_cost):>10}")
+                 f"{sum(r.search_credits for r in results):>8}{format_cost(run_llm):>10}"
+                 f"{format_cost(run_search):>10}{format_cost(run_cost):>10}")
     if isinstance(run_cost, str):
-        lines.append(f"cost: {run_cost} - set prices in .env to compute USD")
+        lines.append(f"cost: {run_cost} - total needs every price; LLM and search costs are shown separately")
     return "\n".join(lines)
 
 

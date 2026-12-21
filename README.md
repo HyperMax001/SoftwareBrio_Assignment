@@ -51,7 +51,7 @@ python -m src.main --domains-file domains.txt                     # one per line
 python -m src.main acme.com,globex.com --dry-run                  # commas work; dry-run: no keys, no LLM calls
 python -m src.main acme.com globex.com --estimate                 # cost estimate in the terminal only (see below)
 python -m src.visualize                              # docs/graph.png|.mmd|.html
-pytest                                            # 100 offline tests, ~2s
+pytest                                            # 102 offline tests, ~2s
 ```
 
 | Flag | Default | |
@@ -221,7 +221,8 @@ Each `DomainResult` has a `usage[]` list with one record per step:
 - **LLM steps:** real `prompt_tokens` / `completion_tokens` from the API response, validation re-asks included.
 - **Tavily:** has no tokens, so it's tracked as `search_calls` and `search_credits` (basic search = 1 credit).
 
-Per-domain totals: `prompt_tokens`, `completion_tokens`, `search_credits`, `total_cost_usd`.
+Per-domain totals: `prompt_tokens`, `completion_tokens`, `search_credits`, `llm_cost_usd`, `search_cost_usd`,
+`total_cost_usd`. LLM and search cost are kept separate, so a missing Tavily price never hides the LLM cost.
 
 **Cost:**
 - `cost_usd` is a USD number **only if** you set prices in `.env` (`LLM_PRICE_IN` / `LLM_PRICE_OUT` per 1M tokens,

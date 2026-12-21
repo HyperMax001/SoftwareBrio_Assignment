@@ -3,7 +3,7 @@
     "domain": "postman.com",
     "status": "success",
     "data": {
-      "overview": "Postman is a collaboration platform for API development that simplifies each step of the API lifecycle. It enables teams to build, test, and manage APIs faster while streamlining collaboration.",
+      "overview": "Postman is a collaboration platform for API development that simplifies each step of the API lifecycle and streamlines teamwork. It enables developers to build, test, and manage APIs faster and more accurately.",
       "icp": "Teams building and shipping APIs",
       "contact_emails": [
         "info@postman.com",
@@ -26,7 +26,7 @@
           "linkedin_url": "https://www.linkedin.com/in/abhijitkane"
         }
       ],
-      "llm_confidence": 0.95
+      "llm_confidence": 0.9
     },
     "confidence": 0.83,
     "provenance": [
@@ -134,11 +134,11 @@
       {
         "step": "extract_L1",
         "model": "groq/openai/gpt-oss-120b",
-        "prompt_tokens": 1064,
-        "completion_tokens": 459,
+        "prompt_tokens": 2088,
+        "completion_tokens": 461,
         "search_calls": 0,
         "search_credits": 0,
-        "cost_usd": 0.000677
+        "cost_usd": 0.001016
       },
       {
         "step": "linkedin_search",
@@ -152,19 +152,21 @@
       {
         "step": "linkedin_interpret",
         "model": "groq/openai/gpt-oss-120b",
-        "prompt_tokens": 3901,
-        "completion_tokens": 465,
+        "prompt_tokens": 3942,
+        "completion_tokens": 469,
         "search_calls": 0,
         "search_credits": 0,
-        "cost_usd": 0.001617
+        "cost_usd": 0.001634
       }
     ],
-    "prompt_tokens": 4965,
-    "completion_tokens": 924,
+    "prompt_tokens": 6030,
+    "completion_tokens": 930,
     "search_credits": 3,
+    "llm_cost_usd": 0.00265,
+    "search_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
     "total_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
     "token_savings": {
-      "raw_html_tokens": 659385,
+      "raw_html_tokens": 648581,
       "sent_tokens": 1270,
       "reduction_pct": 99.8
     },
@@ -174,7 +176,7 @@
     "domain": "supabase.com",
     "status": "success",
     "data": {
-      "overview": "Supabase provides a suite of tools—including a Postgres database, authentication, instant APIs, realtime, functions, storage, and vector embeddings—to help developers build production-grade applications. It offers developer-friendly pricing and open-source community support for projects of any size.",
+      "overview": "Supabase provides a Postgres database, authentication, instant APIs, realtime, functions, storage and vector embeddings for building production-grade applications. It offers a developer-friendly pricing model and open-source community infrastructure for projects of any size.",
       "icp": "Developers building production-grade applications",
       "contact_emails": [
         "legal@supabase.com",
@@ -256,12 +258,6 @@
         "detail": "supabase founder CEO"
       },
       {
-        "field": "team[0].linkedin_url",
-        "layer": 0,
-        "via": "search+llm",
-        "detail": "\"Tracy Lane\" supabase LinkedIn"
-      },
-      {
         "field": "team[2]",
         "layer": 0,
         "via": "search+llm",
@@ -284,6 +280,12 @@
         "layer": 0,
         "via": "search+llm",
         "detail": "supabase founder CEO"
+      },
+      {
+        "field": "team[0].linkedin_url",
+        "layer": 0,
+        "via": "search+llm",
+        "detail": "\"Tracy Lane\" supabase LinkedIn"
       }
     ],
     "pages": [
@@ -336,10 +338,10 @@
         "step": "extract_L1",
         "model": "groq/openai/gpt-oss-120b",
         "prompt_tokens": 760,
-        "completion_tokens": 556,
+        "completion_tokens": 463,
         "search_calls": 0,
         "search_credits": 0,
-        "cost_usd": 0.000646
+        "cost_usd": 0.00058
       },
       {
         "step": "linkedin_search",
@@ -353,19 +355,21 @@
       {
         "step": "linkedin_interpret",
         "model": "groq/openai/gpt-oss-120b",
-        "prompt_tokens": 2541,
-        "completion_tokens": 816,
+        "prompt_tokens": 5142,
+        "completion_tokens": 1093,
         "search_calls": 0,
         "search_credits": 0,
-        "cost_usd": 0.001418
+        "cost_usd": 0.002473
       }
     ],
-    "prompt_tokens": 3301,
-    "completion_tokens": 1372,
+    "prompt_tokens": 5902,
+    "completion_tokens": 1556,
     "search_credits": 2,
+    "llm_cost_usd": 0.003053,
+    "search_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
     "total_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
     "token_savings": {
-      "raw_html_tokens": 424342,
+      "raw_html_tokens": 424096,
       "sent_tokens": 967,
       "reduction_pct": 99.8
     },
@@ -376,7 +380,7 @@
     "status": "partial",
     "data": {
       "overview": "Build, test, and deploy advanced voice AI agents in minutes with Vapi. The platform for developers creating conversational voice AI.",
-      "icp": "Enterprises building conversational voice AI agents",
+      "icp": "Enterprises building conversational voice AI",
       "contact_emails": [],
       "team": [
         {
@@ -395,9 +399,9 @@
           "linkedin_url": null
         }
       ],
-      "llm_confidence": 0.95
+      "llm_confidence": 0.9
     },
-    "confidence": 0.6,
+    "confidence": 0.59,
     "provenance": [
       {
         "field": "overview",
@@ -476,29 +480,29 @@
       {
         "step": "extract_L1",
         "model": "groq/openai/gpt-oss-120b",
-        "prompt_tokens": 760,
-        "completion_tokens": 364,
+        "prompt_tokens": 750,
+        "completion_tokens": 267,
         "search_calls": 0,
         "search_credits": 0,
-        "cost_usd": 0.000509
+        "cost_usd": 0.000437
       },
       {
         "step": "extract_L2",
         "model": "groq/openai/gpt-oss-120b",
         "prompt_tokens": 1543,
-        "completion_tokens": 196,
+        "completion_tokens": 220,
         "search_calls": 0,
         "search_credits": 0,
-        "cost_usd": 0.000648
+        "cost_usd": 0.000665
       },
       {
         "step": "extract_L3",
         "model": "groq/openai/gpt-oss-120b",
-        "prompt_tokens": 1922,
-        "completion_tokens": 185,
+        "prompt_tokens": 1909,
+        "completion_tokens": 213,
         "search_calls": 0,
         "search_credits": 0,
-        "cost_usd": 0.000766
+        "cost_usd": 0.000781
       },
       {
         "step": "linkedin_search",
@@ -512,21 +516,23 @@
       {
         "step": "linkedin_interpret",
         "model": "groq/openai/gpt-oss-120b",
-        "prompt_tokens": 1530,
-        "completion_tokens": 697,
+        "prompt_tokens": 1571,
+        "completion_tokens": 417,
         "search_calls": 0,
         "search_credits": 0,
-        "cost_usd": 0.001
+        "cost_usd": 0.000815
       }
     ],
-    "prompt_tokens": 5755,
-    "completion_tokens": 1442,
+    "prompt_tokens": 5773,
+    "completion_tokens": 1117,
     "search_credits": 1,
+    "llm_cost_usd": 0.002698,
+    "search_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
     "total_cost_usd": "cost not set in env (TAVILY_USD_PER_CREDIT)",
     "token_savings": {
-      "raw_html_tokens": 357614,
-      "sent_tokens": 4901,
-      "reduction_pct": 98.6
+      "raw_html_tokens": 370904,
+      "sent_tokens": 4879,
+      "reduction_pct": 98.7
     },
     "errors": []
   }

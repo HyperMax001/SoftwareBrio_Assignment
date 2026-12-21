@@ -162,7 +162,9 @@ class DomainResult(BaseModel):
     prompt_tokens: int = 0        # totals over all steps (real API usage)
     completion_tokens: int = 0
     search_credits: int = 0
-    total_cost_usd: Union[float, str] = 0.0   # or "cost not set in env (...)"
+    llm_cost_usd: Union[float, str] = 0.0      # LLM steps only (LLM_PRICE_IN/OUT)
+    search_cost_usd: Union[float, str] = 0.0   # Tavily only (TAVILY_USD_PER_CREDIT)
+    total_cost_usd: Union[float, str] = 0.0    # both; "cost not set in env (...)" if either part is unpriced
     token_savings: TokenSavings = TokenSavings()
     errors: list[str] = []
 
